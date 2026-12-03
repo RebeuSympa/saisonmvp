@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saison MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Hind:wght@400;600;700&family=Titillium+Web:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d0c; --bg2:#1d1714; --cream:#fbf1e4; --ball:#f26b1d; --red:#ce1141; --pink:#f6a5b4; --wood:#c98a4b;
+  --muted:#c8bdb0; --card:rgba(251,241,228,.06); --line:rgba(251,241,228,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Hind,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Titillium Web",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.hand{font-family:"Gloria Hallelujah",cursive}
+section{min-height:100vh;padding:80px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.wrap{max-width:820px;width:100%}
+.tag{display:inline-block;font-family:"Titillium Web";font-weight:700;font-size:.8rem;letter-spacing:.2em;color:var(--ball);border:1px solid var(--ball);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+h2{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:14px}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 32px}
+.court{height:14px;width:100%;background:repeating-linear-gradient(90deg,var(--wood) 0 60px,#b77a3f 60px 120px);border-top:3px solid var(--cream);border-bottom:3px solid var(--cream)}
+.btn{font-family:"Titillium Web";font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:1rem;border:0;border-radius:10px;padding:14px 28px;cursor:pointer;background:var(--ball);color:#fff;box-shadow:0 6px 0 #a6440e;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a6440e}
+.btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--line);box-shadow:none}
+
+/* TIP-OFF */
+#start{background:radial-gradient(ellipse at top,#3a1d10,var(--bg) 70%)}
+h1{font-size:clamp(2.6rem,10vw,6rem)}
+h1 span{color:var(--ball)}
+.board{display:inline-flex;gap:18px;align-items:center;background:#111;border:3px solid #2a2a2a;border-radius:14px;padding:14px 22px;margin:28px auto}
+.board .lbl{font-family:"Titillium Web";font-weight:700;font-size:.75rem;letter-spacing:.2em;color:var(--muted)}
+.clock{font-family:"Titillium Web";font-weight:900;font-size:clamp(3rem,14vw,5rem);color:#ff3b3b;text-shadow:0 0 18px rgba(255,59,59,.5);min-width:2ch;line-height:1}
+#go-msg{font-size:clamp(1.2rem,4vw,1.8rem);min-height:2.4em;margin-top:6px;color:var(--pink)}
+.scroll-hint{margin-top:30px;opacity:0;transition:opacity .6s;color:var(--muted)}
+.scroll-hint.show{opacity:1}
+.ball{display:inline-block}
+.ball.shoot{animation:shoot 1s ease-in-out}
+@keyframes shoot{40%{transform:translateY(-120px) rotate(200deg)}100%{transform:translateY(0) rotate(360deg)}}
+
+/* PLAYER CARD */
+.player{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(160deg,var(--red),#5a0820 60%,#1a0710);border-radius:24px;padding:28px;text-align:left;position:relative;overflow:hidden}
+.player .num{position:absolute;right:14px;top:-10px;font-family:"Titillium Web";font-weight:900;font-size:clamp(7rem,24vw,12rem);color:rgba(251,241,228,.12);line-height:1}
+.player small{font-family:"Titillium Web";letter-spacing:.2em;font-weight:700;opacity:.85}
+.player h3{font-size:clamp(2.4rem,9vw,4.2rem);margin:4px 0 14px}
+.player dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.98rem;position:relative}
+.player dt{opacity:.75}.player dd{font-weight:700}
+.player{padding-bottom:0}.player>div:not(.num){padding-bottom:28px}
+.jersey{height:380px;max-width:100%;object-fit:contain;position:relative;align-self:end;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+@media (max-width:560px){.player{grid-template-columns:1fr}.jersey{height:320px;justify-self:center}}
+.letter .in-letter{float:right;width:190px;margin:0 -8px 8px 18px}
+@media (max-width:560px){.letter .in-letter{width:120px;margin-left:10px}}
+.wink{height:300px;max-width:80%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));animation:pop .6s ease}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--ball)}
+.card .pos{font-family:"Titillium Web";font-weight:900;font-size:2rem;color:var(--ball);line-height:1}
+.card h3{font-size:1.1rem;margin:6px 0}
+.card p{color:var(--muted);font-size:.98rem}
+
+/* STATS */
+.tele{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:left}
+.row{margin:16px 0}
+.row .lbl{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px;gap:12px}
+.row .lbl b{font-family:"Titillium Web";color:var(--pink);white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:rgba(251,241,228,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--ball));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:.9rem;color:var(--muted);margin-top:4px}
+
+/* TIMEOUT */
+.fuels{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0 20px}
+.fuel{background:var(--card);border:2px solid var(--line);color:var(--cream);border-radius:14px;padding:14px 18px;font:600 1rem Hind,sans-serif;cursor:pointer;min-width:150px}
+.fuel:hover{border-color:var(--ball)}
+#pit-result{min-height:3em;font-size:1.15rem;color:var(--pink)}
+
+/* AUDIT */
+.audit{background:var(--cream);color:#222;border-radius:8px;padding:28px 22px;max-width:520px;margin:0 auto;text-align:left;position:relative;font-family:"Courier New",monospace;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.audit h3{font-family:"Courier New",monospace;font-size:1.05rem;margin-bottom:10px}
+.audit p{font-size:.95rem;margin:6px 0}
+.stamp{position:absolute;right:16px;bottom:56px;border:4px solid var(--red);color:var(--red);font-family:"Titillium Web";font-weight:900;font-size:1.3rem;padding:4px 10px;transform:rotate(-14deg);opacity:.85;letter-spacing:.05em}
+
+/* POLAROIDS */
+.pols{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:10px}
+.pol{background:#fff;color:#222;padding:12px 12px 16px;width:200px;box-shadow:0 10px 25px rgba(0,0,0,.4);transform:rotate(var(--r));transition:transform .25s}
+.pol:hover{transform:rotate(0) scale(1.05)}
+.pol .ph{height:170px;display:flex;align-items:center;justify-content:center;font-size:4.2rem;background:var(--c)}
+.pol p{font-family:"Gloria Hallelujah";font-size:.95rem;margin-top:8px}
+
+/* LETTER: page fades to color as she reads it */
+.letter{background:var(--cream);color:var(--bg);border-radius:6px;padding:clamp(24px,6vw,48px);text-align:left;max-width:640px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(-.6deg)}
+.letter p{font-size:1.12rem;margin-bottom:14px}
+.letter .hand{font-size:1.4rem;color:var(--red)}
+#letter .wrap{filter:grayscale(1);transition:filter 2.5s ease .6s}
+#letter .wrap.in{filter:none}
+
+/* FINAL */
+#final{background:radial-gradient(ellipse at bottom,#3a1d10,var(--bg) 65%)}
+.ask{font-size:clamp(2rem,7vw,4rem)}
+.choices{position:relative;height:120px;width:100%;max-width:520px;margin:30px auto 0;display:flex;justify-content:center;align-items:center;gap:24px}
+#no{position:relative;transition:left .25s,top .25s}
+#yes-msg{display:none}
+#yes-msg.show{display:block;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.big-heart{font-size:5rem;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+footer{padding:30px 16px;text-align:center;color:var(--muted);font-size:.9rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--cream);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;transition:transform .3s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#letter .wrap{filter:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div id="toast"></div>
+
+<!-- 1. TIP-OFF -->
+<section id="start">
+  <div class="wrap">
+    <span class="tag">SAISON PARIS – TORONTO · MATCH 1</span>
+    <h1>Tip-off,<br>c'est <span>parti</span></h1>
+    <div class="board">
+      <div><div class="lbl">SHOT CLOCK</div><div class="clock" id="shot">24</div></div>
+      <div class="ball" id="ball" style="font-size:3.4rem">🏀</div>
+    </div><br>
+    <button class="btn" id="startBtn">Lancer le match</button>
+    <p id="go-msg" class="hand"></p>
+    <p class="scroll-hint" id="hint">↓ Scrolle, la saison commence ↓</p>
+  </div>
+</section>
+<div class="court"></div>
+
+<!-- 2. PLAYER CARD -->
+<section id="player">
+  <div class="wrap reveal">
+    <span class="tag">PRÉSENTATION DE LA JOUEUSE</span>
+    <div class="player">
+      <div class="num">6</div>
+      <div>
+        <small>TITULAIRE · MVP DE LA SAISON</small>
+        <h3>Ibtissem</h3>
+        <dl>
+          <dt>Club</dt><dd>Paris – Toronto</dd>
+          <dt>Langue officielle</dt><dd>Le franglais</dd>
+          <dt>Son du vestiaire</dt><dd>Niska, à fond</dd>          <dt>Spécialité</dt><dd>Les CPs dans le vide</dd>
+          <dt>Ennemi juré</dt><dd>La CNJE</dd>
+        </dl>
+      </div>
+      <img class="jersey" src="assets/ibti-basket.png" alt="Ibtissem en maillot de basket">
+    </div>
+  </div>
+</section>
+
+<!-- 3. MVP -->
+<section id="mvp">
+  <div class="wrap reveal">
+    <span class="tag">QUART-TEMPS 1 · LE VOTE</span>
+    <h2>Pourquoi t'es <em>MVP</em></h2>
+    <p class="lead">Le jury a délibéré. Vote à l'unanimité, une seule voix comptée : la mienne.</p>
+    <div class="grid">
+      <div class="card"><div class="pos">#1</div><h3>Une guerrière</h3><p>Tu te bats toujours pour ce que tu veux. T'abandonnes jamais, même quand c'est dur, même quand personne regarde.</p></div>
+      <div class="card"><div class="pos">#2</div><h3>Ton franglais</h3><p>« Genre, literally, anyway… » Insupportable. Et pourtant je pourrais t'écouter toute la journée.</p></div>
+      <div class="card"><div class="pos">#3</div><h3>Paris – Toronto</h3><p>Un pied à Paris, un pied à Toronto. Deux villes, deux fuseaux horaires, et toi à l'aise partout.</p></div>
+      <div class="card"><div class="pos">#4</div><h3>La globe-trotteuse</h3><p>Toujours entre deux avions. Ton passeport a plus de matchs à l'extérieur que n'importe quelle équipe NBA.</p></div>
+      <div class="card"><div class="pos">#5</div><h3>Tes CPs dans le vide</h3><p>La plupart tombent dans le vide. Aucun ne fait peur. Tous sont mimi.</p></div>
+      <div class="card"><div class="pos">#6</div><h3>Ton soleil</h3><p>T'as ce truc qui fait que même un ciel gris de décembre à Paris paraît un peu moins gris.</p></div>    </div>
+  </div>
+</section>
+
+<!-- 4. STATS -->
+<section id="stats">
+  <div class="wrap reveal">
+    <span class="tag">QUART-TEMPS 2 · BOX SCORE</span>
+    <h2>Les stats <em>ne mentent pas</em></h2>
+    <p class="lead">Feuille de match certifiée. Pas par la CNJE, heureusement.</p>
+    <div class="tele">
+      <div class="row"><div class="lbl">Mots en anglais par phrase <b data-v="87">0%</b></div><div class="bar"><i data-w="87"></i></div><p class="note">Source : moi, à chaque vocal.</p></div>
+      <div class="row"><div class="lbl">CPs mis dans le vide <b data-v="92">0%</b></div><div class="bar"><i data-w="92"></i></div><p class="note">Efficacité : 0. Mignonnerie : maximale.</p></div>
+      <div class="row"><div class="lbl">Amour pour la CNJE <b data-v="0">0%</b></div><div class="bar"><i data-w="0"></i></div><p class="note">Un des rares sujets où on est d'accord à 100 %.</p></div>
+      <div class="row"><div class="lbl">Couleur de ma vie quand t'es pas là <b data-v="8">0%</b></div><div class="bar"><i data-w="8"></i></div></div>
+      <div class="row"><div class="lbl">Envie de te voir <b data-v="100">0%</b></div><div class="bar"><i data-w="100"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TIMEOUT -->
+<section id="timeout">
+  <div class="wrap reveal">
+    <span class="tag">TEMPS MORT</span>
+    <h2>Choisis le son <em>du vestiaire</em></h2>
+    <p class="lead">L'enceinte est branchée. Il manque juste ton choix.</p>
+    <div class="fuels">
+      <button class="fuel" data-f="adriano">🎤 Adriano – Niska</button>
+      <button class="fuel" data-f="niska">🔥 Du Niska, peu importe</button>
+      <button class="fuel" data-f="drake">🦉 Drake, pour la Torontoise</button>
+      <button class="fuel" data-f="cnje">📋 Le podcast de la CNJE</button>
+      <button class="fuel" data-f="moi">🙋 Moi qui chante</button>
+    </div>
+    <p id="pit-result" class="hand"></p>
+    <!-- shortcut: plays the full Wrapped recording from 35s (the Adriano reveal); trim the file if size matters -->
+    <video id="wrapped" src="assets/adriano.mp4#t=35" preload="metadata" playsinline controls hidden style="width:240px;max-width:70%;border-radius:22px;border:3px solid var(--line);margin-top:10px"></video>
+  </div>
+</section>
+
+<!-- 6. AUDIT -->
+<section id="audit">
+  <div class="wrap reveal">
+    <span class="tag">FAUTE TECHNIQUE</span>
+    <h2>Audit <em>surprise</em></h2>
+    <p class="lead">La CNJE a débarqué en plein match. Évidemment.</p>
+    <div class="audit">
+      <h3>RAPPORT D'AUDIT N°404</h3>
+      <p><b>Objet :</b> Ibtissem</p>
+      <p><b>Constat :</b> niveau de mignonnerie largement au-dessus du référentiel.</p>
+      <p><b>Circonstance aggravante :</b> récidive quotidienne.</p>
+      <p><b>Sanction :</b> obligation de répondre « oui » à la fin de ce site.</p>
+      <div class="stamp">NON CONFORME</div>
+      <div style="margin-top:22px"><button class="btn" id="appeal">Contester l'audit</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. POLAROIDS -->
+<section id="pols">
+  <div class="wrap reveal">
+    <span class="tag">QUART-TEMPS 3 · À VENIR</span>
+    <h2>Les photos <em>qu'on n'a pas encore</em></h2>
+    <p class="lead">Calendrier de la saison, sous réserve de ton accord.</p>
+    <div class="pols">
+      <div class="pol" style="--r:-4deg;--c:#ffc9cf"><div class="ph">🏟️</div><p>Nous deux à un match des Raptors, toi qui cries plus fort que moi</p></div>      <div class="pol" style="--r:-5deg;--c:#bfe8ff"><div class="ph">✈️</div><p>Une nouvelle ville sur ta carte, mais cette fois à deux</p></div>
+      <div class="pol" style="--r:4deg;--c:#ffd9a8"><div class="ph">🌅</div><p>Un coucher de soleil, deux boissons trop chères, et zéro envie de rentrer</p></div>
+      <div class="pol" style="--r:-2deg;--c:#bff0ea"><div class="ph">🏝️</div><p>Une eau trop bleue pour être vraie, et toi qui dis « it's so pretty » toutes les deux minutes</p></div>      <div class="pol" style="--r:3deg;--c:#ffd6c2"><div class="ph">🎤</div><p>Un concert de Niska, Adriano à fond, toi qui connais toutes les paroles</p></div>
+      <div class="pol" style="--r:-2deg;--c:#ffe7a8"><div class="ph">⛹️</div><p>Un one-on-one sur un playground à Paris (je te laisse gagner… peut-être)</p></div>
+      <div class="pol" style="--r:5deg;--c:#c9d6ff"><div class="ph">🥞</div><p>Un brunch où tu commandes en franglais et où le serveur comprend rien</p></div>
+      <div class="pol" style="--r:-3deg;--c:#d9c9ff"><div class="ph">🗑️</div><p>Nous deux qui jetons un dossier CNJE à la poubelle. Panier.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. LETTER -->
+<section id="letter">
+  <div class="wrap reveal">
+    <span class="tag">QUART-TEMPS 4 · LETTRE OUVERTE</span>
+    <h2>La vie <em>en couleur</em></h2>
+    <p class="lead">Plus de blagues. Juste ce que je pense.</p>
+    <div class="letter">
+      <p class="hand">Ibtissem,</p>
+      <img class="in-letter" src="assets/ibti-glasses.png" alt="Ibtissem">
+      <p>Pour une fois, je lâche les blagues deux minutes. Profites-en, ça arrivera pas souvent.</p>
+      <p>Je t'admire. Pas un peu. Vraiment. T'es le genre de fille qui entend « c'est impossible » et qui le prend comme un défi personnel. Tu te bats pour ce que tu veux, tu lâches rien, même quand c'est dur, même quand personne regarde. Moi je te regarde faire, et franchement, ça me met une claque à chaque fois.</p>
+      <p>T'es insupportable aussi, hein. Ton franglais me rend fou, tes CPs finissent dans le vide la plupart du temps, et t'as toujours le dernier mot. Et pourtant, 4 mois. Ça a été en dents de scie, on s'est pas beaucoup « parlé »… mais il m'en a pas fallu plus pour arriver à une seule conclusion : quand t'es pas là, tout passe en noir et blanc. Et quand t'es là, d'un coup, tout reprend des couleurs.</p>
+      <p>Je vais pas te mentir : je sais pas à quoi ça me mène de te dire tout ça aujourd'hui. Entre nous, il y a toujours un océan, et c'est pas ce site qui va le réduire.</p>
+      <p>Mais j'ai la tête pleine d'idées. Des plans un peu fous, des trucs qui me font sourire tout seul dans le métro. Et j'ai juste envie d'essayer. Voir si, d'ici, avec un océan au milieu, j'arrive quand même à te rendre un peu heureuse.</p>
+      <p>Alors je tente. Au pire, t'auras un site de plus à critiquer en franglais.</p>
+      <p class="hand" style="text-align:right">Signé : quelqu'un qui écoute Adriano en boucle</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL -->
+<section id="final">
+  <div class="wrap">
+    <span class="tag">DERNIÈRE POSSESSION · 3 SECONDES</span>
+    <div id="question">
+      <h2 class="ask">Ibtissem,<br>on se fait <em>un date</em> ?<br><small style="font-size:.45em;color:var(--muted)">(à distance)</small></h2>
+      <p class="lead">Pas besoin de passeport pour celui-là. Le terrain, c'est moi qui le choisis. Tu verras.</p>
+      <div class="choices" id="choices">
+        <button class="btn" id="yes">Oui 🏀</button>
+        <button class="btn ghost" id="no">Non</button>
+      </div>
+    </div>
+    <div id="yes-msg">
+      <img class="wink" src="assets/ibti-wink.png" alt="Ibtissem qui fait un clin d'œil">
+      <h2>Buzzer <em>beater</em></h2>
+      <p class="lead">Panier au buzzer, la salle est debout. Je m'occupe de tout. Toi, garde-moi juste une soirée, je te dis laquelle. Le reste, c'est une surprise.</p>
+      <p class="hand" style="font-size:1.6rem;color:var(--pink)">Game, set and match… ah non, ça c'est le tennis. Bref, t'as compris 😌</p>
+    </div>
+  </div>
+</section>
+<div class="court"></div>
+<footer>Fabriqué avec beaucoup trop d'amour et zéro validation de la CNJE.</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* Tip-off: shot clock runs down then buzzer */
+$('#startBtn').addEventListener('click',e=>{
+  const b=e.target;b.disabled=true;b.style.opacity=.4;$('#go-msg').textContent='';
+  let n=24;$('#shot').textContent=n;
+  const t=setInterval(()=>{n=Math.max(0,n-3);$('#shot').textContent=n;
+    if(n===0){clearInterval(t);const ball=$('#ball');ball.classList.remove('shoot');void ball.offsetWidth;ball.classList.add('shoot');
+      $('#go-msg').textContent='Buzzer… et ça rentre. Direction ton cœur 🏀';$('#hint').classList.add('show');
+      b.disabled=false;b.style.opacity=1;b.textContent='Rejouer';}
+  },180);
+});
+
+/* Reveal + stats */
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;en.target.classList.add('in');
+  en.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+  en.target.querySelectorAll('b[data-v]').forEach(b=>{
+    const end=+b.dataset.v;let n=0;
+    const step=()=>{n=Math.min(end,n+Math.max(1,Math.ceil(end/40)));b.textContent=n+'%';if(n<end)requestAnimationFrame(step)};
+    end?step():b.textContent='0%';
+  });
+  io.unobserve(en.target);
+}),{threshold:.25});
+$$('.reveal').forEach(r=>io.observe(r));
+
+/* Timeout music */
+const pit={
+  adriano:"Mon son n°1 de l'année, 78 écoutes. Spotify ne ment pas, preuve à l'appui 👇",
+  niska:"Validé. Je monte le son, tu fais les adlibs.",
+  drake:"Accepté. Mais juste après, on remet Adriano. Faut pas oublier d'où on vient.",
+  cnje:"Faute technique. Exclusion immédiate du vestiaire 🟥",
+  moi:"Courageux. Le public quitte la salle, mais toi tu restes. C'est tout ce qui compte."
+};
+$$('.fuel').forEach(b=>b.addEventListener('click',()=>{
+  $('#pit-result').textContent=pit[b.dataset.f];
+  const v=$('#wrapped'), on=b.dataset.f==='adriano';
+  v.hidden=!on;
+  if(on){v.currentTime=35;v.play().catch(()=>{})}else v.pause();
+}));
+
+/* Audit appeal */
+const appeals=["Recours rejeté. Comme d'hab avec la CNJE.","Dossier incomplet. Merci de refaire en 3 exemplaires.","Le service est fermé. Rappelez lundi. Ou jamais."];
+let ap=0;$('#appeal').addEventListener('click',()=>toast(appeals[ap++%appeals.length]));
+
+/* Runaway "Non" */
+const noMsgs=["Non","Air ball","Contré 🖐️","Marcher !","Retour en zone","Essaie l'autre 👉"];
+let noCount=0;
+function dodge(){
+  const box=$('#choices').getBoundingClientRect(), b=$('#no');
+  b.style.left=(Math.random()*2-1)*(box.width/2-60)+'px';
+  b.style.top=(Math.random()*2-1)*(box.height/2-24)+'px';
+  noCount++;b.textContent=noMsgs[Math.min(noCount,noMsgs.length-1)];
+  $('#yes').style.transform=`scale(${Math.min(1+noCount*.12,1.8)})`;
+}
+$('#no').addEventListener('mouseenter',dodge);
+$('#no').addEventListener('click',e=>{e.preventDefault();dodge()});
+$('#yes').addEventListener('click',()=>{$('#question').style.display='none';$('#yes-msg').classList.add('show');confetti()});
+
+/* Confetti with basketballs */
+function confetti(){
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#f26b1d','#f6a5b4','#fbf1e4','#ce1141','#ffffff'];
+  const P=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,s:6+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,dr:(Math.random()-.5)*.2,c:cols[Math.random()*cols.length|0],k:Math.random()<.25?(Math.random()<.5?'🏀':'❤'):''}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((p.y+p.r*50)/40);p.r+=p.dr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+      if(p.k){x.font=p.s*2+'px serif';x.fillText(p.k,0,0)}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++f<420)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();
+}
+</script>
+</body>
+</html>
